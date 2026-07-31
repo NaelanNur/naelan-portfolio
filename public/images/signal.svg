@@ -1,0 +1,7 @@
+<svg xmlns="http://www.w3.org/2000/svg" width="900" height="1200" viewBox="0 0 900 1200">
+<rect width="900" height="1200" fill="#203b50"/>
+<circle cx="760" cy="150" r="240" fill="none" stroke="#e8eef2" stroke-opacity=".25" stroke-width="3"/>
+<circle cx="120" cy="1050" r="300" fill="none" stroke="#e8eef2" stroke-opacity=".18" stroke-width="3"/>
+<text x="50%" y="48%" text-anchor="middle" fill="#e8eef2" font-family="Arial, sans-serif" font-size="86" font-weight="700" letter-spacing="6"><tspan x="50%" dy="0">SIGNAL</tspan></text>
+<text x="50%" y="88%" text-anchor="middle" fill="#e8eef2" opacity=".7" font-family="Arial" font-size="22" letter-spacing="8">NAELAN CREATIVE</text>
+</svg>

@@ -28,14 +28,12 @@ import {
   X,
 } from "lucide-react";
 import {
-  EXPERIENCE,
   CREATIVE_STACK,
   EDUCATION,
   EXPERIENCES,
   HERO_STATS,
   SITE,
   SKILLS,
-  TOOLS,
   TECH_STACK,
   WORK_CATEGORIES,
   WORKS,
@@ -150,7 +148,15 @@ function App() {
 
   // Track active section for sliding navbar layoutId indicator
   useEffect(() => {
-    const sectionIds = ["home", "about", "experience", "skills", "works", "video", "contact"];
+    const sectionIds = [
+      "home",
+      "about",
+      "experience",
+      "skills",
+      "works",
+      "video",
+      "contact",
+    ];
     const sections = sectionIds
       .map((id) => document.getElementById(id))
       .filter(Boolean);
@@ -243,7 +249,7 @@ function App() {
       ``,
       `Detail singkat:`,
       brief.message.trim() ||
-      "(Tulis detail jadwal, lokasi, atau referensi konsep di sini)",
+        "(Tulis detail jadwal, lokasi, atau referensi konsep di sini)",
       ``,
       `Terima kasih!`,
       `${senderName}`,
@@ -257,15 +263,11 @@ function App() {
   };
 
   const gridClass =
-    filteredWorks.length === 1
-  activeCategory === "Content & Brand"
-    ? "works-grid works-grid--single"
-    : filteredWorks.length === 3
-      ? "works-grid works-grid--three"
-      : "works-grid";
+    activeCategory === "Content & Brand"
+      ? "works-grid works-grid--single"
       : activeCategory === "All"
-    ? "works-grid works-grid--editorial"
-    : "works-grid works-grid--three";
+        ? "works-grid works-grid--editorial"
+        : "works-grid works-grid--three";
 
   return (
     <MotionConfig reducedMotion="user">
@@ -719,23 +721,14 @@ function App() {
                 </motion.p>
               </motion.div>
 
-              <motion.article
-                className="experience-card"
-                variants={revealItemVariants}
               <motion.div
                 className="experience-grid"
                 variants={staggerContainer}
                 initial="hidden"
                 whileInView="visible"
                 viewport={VIEWPORT_ONCE}
-                whileHover={{ y: -5 }}
-                transition={SPRING_SOFT}
               >
-                <div className="experience-card__top">
-                  <div className="experience-role-wrap">
-                    <div className="experience-icon" aria-hidden="true">
-                      <Briefcase size={22} />
-                      {EXPERIENCES.map((exp) => (
+                {EXPERIENCES.map((exp) => (
                   <motion.article
                     className="experience-card"
                     key={exp.id}
@@ -764,18 +757,7 @@ function App() {
                         <span>{exp.period}</span>
                       </div>
                     </div>
-                    <div>
-                      <span className="experience-badge">INTERNSHIP</span>
-                      <h3>{EXPERIENCE.role}</h3>
-                      <p className="experience-company">{EXPERIENCE.company}</p>
-                    </div>
-                  </div>
 
-                  <div className="experience-period">
-                    <Calendar size={15} />
-                    <span>{EXPERIENCE.period}</span>
-                  </div>
-                </div>
                     {exp.highlights ? (
                       <ul className="experience-highlights">
                         {exp.highlights.map((item) => (
@@ -786,44 +768,24 @@ function App() {
                       <p className="experience-desc">{exp.description}</p>
                     )}
 
-                    <p className="experience-desc">{EXPERIENCE.description}</p>
-
                     <div className="experience-brands-wrap">
                       <span className="experience-brands-label">
-                        BRANDS HANDLED
+                        {exp.badgeLabel}
                       </span>
                       <div className="brand-badges">
-                        {EXPERIENCE.brands.map((brand) => (
+                        {exp.badges.map((badge) => (
                           <motion.span
                             className="brand-badge"
-                            key={brand}
+                            key={badge}
                             whileHover={{ y: -2, scale: 1.03 }}
                             transition={SPRING_SNAPPY}
                           >
-                            {brand}
+                            {badge}
                           </motion.span>
                         ))}
                       </div>
                     </div>
                   </motion.article>
-                  <div className="experience-brands-wrap">
-                    <span className="experience-brands-label">
-                      {exp.badgeLabel}
-                    </span>
-                    <div className="brand-badges">
-                      {exp.badges.map((badge) => (
-                        <motion.span
-                          className="brand-badge"
-                          key={badge}
-                          whileHover={{ y: -2, scale: 1.03 }}
-                          transition={SPRING_SNAPPY}
-                        >
-                          {badge}
-                        </motion.span>
-                      ))}
-                    </div>
-                  </div>
-                </motion.article>
                 ))}
               </motion.div>
             </div>
@@ -883,9 +845,6 @@ function App() {
                 whileInView="visible"
                 viewport={VIEWPORT_ONCE}
               >
-                <span className="tools-panel__label">CORE CREATIVE TOOLS</span>
-                <div className="tool-row">
-                  {TOOLS.map((tool) => (
                 <span className="tools-panel__label">CREATIVE STACK</span>
                 <div className="tool-row tool-row--five">
                   {CREATIVE_STACK.map((tool) => (
@@ -938,8 +897,8 @@ function App() {
                   className="section-lead"
                   variants={revealItemVariants}
                 >
-                  Beberapa karya fotografi, visual branding, dan kampanye konten
-                  yang pernah saya kerjakan.
+                  Beberapa karya fotografi, visual branding, kampanye konten,
+                  dan aplikasi yang pernah saya kerjakan.
                 </motion.p>
               </motion.div>
 
@@ -997,489 +956,453 @@ function App() {
                       "work-card",
                       work.isCampaignCard ? "work-card--campaign" : "",
                       work.isAppCard ? "work-card--app" : "",
-                      filteredWorks.length === 1 ? "work-card--single-split" : "",
+                      filteredWorks.length === 1
+                        ? "work-card--single-split"
+                        : "",
                     ]
                       .filter(Boolean)
                       .join(" ");
 
-                          {
-                            work.isCampaignCard && (
-                              <div className="campaign-cover-overlay">
-                                <span className="campaign-cover-kicker">
-                                  <Sparkles size={13} />
-                                  {work.company}
+                    return (
+                      <motion.button
+                        type="button"
+                        layout
+                        className={cardClasses}
+                        key={work.no}
+                        onClick={() => setSelectedWork(work)}
+                        initial={{ opacity: 0, y: 24, scale: 0.96 }}
+                        animate={{ opacity: 1, y: 0, scale: 1 }}
+                        exit={{ opacity: 0, scale: 0.94, filter: "blur(4px)" }}
+                        transition={{
+                          duration: 0.42,
+                          delay: Math.min(index * 0.05, 0.2),
+                          ease: EDITORIAL_EASE,
+                          layout: SPRING_SOFT,
+                        }}
+                        whileHover={{ y: -7, scale: 1.01 }}
+                        whileTap={{ scale: 0.97 }}
+                      >
+                        <div className="work-image">
+                          {work.isAppCard && AppCardIcon ? (
+                            <div
+                              className="app-cover"
+                              style={{ background: work.appTheme.gradient }}
+                            >
+                              <div
+                                className="app-cover__grid"
+                                aria-hidden="true"
+                              />
+                              <div
+                                className="app-cover__glow"
+                                style={{ background: work.appTheme.accent }}
+                                aria-hidden="true"
+                              />
+                              <div className="app-cover__center">
+                                <span className="app-cover__icon">
+                                  <AppCardIcon size={34} />
                                 </span>
-                                <div className="campaign-cover-brands">
-                                  {work.brands.map((brand) => (
-                                    <span key={brand}>{brand}</span>
-                                  ))}
-                                  return (
-                                  <motion.button
-                                    type="button"
-                                    layout
-                                    className={cardClasses}
-                                    key={work.no}
-                                    onClick={() => setSelectedWork(work)}
-                                    initial={{ opacity: 0, y: 24, scale: 0.96 }}
-                                    animate={{ opacity: 1, y: 0, scale: 1 }}
-                                    exit={{ opacity: 0, scale: 0.94, filter: "blur(4px)" }}
-                                    transition={{
-                                      duration: 0.42,
-                                      delay: Math.min(index * 0.05, 0.2),
-                                      ease: EDITORIAL_EASE,
-                                      layout: SPRING_SOFT,
-                                    }}
-                                    whileHover={{ y: -7, scale: 1.01 }}
-                                    whileTap={{ scale: 0.97 }}
-                                  >
-                                    <div className="work-image">
-                                      {work.isAppCard && AppCardIcon ? (
-                                        <div
-                                          className="app-cover"
-                                          style={{ background: work.appTheme.gradient }}
-                                        >
-                                          <div className="app-cover__grid" aria-hidden="true" />
-                                          <div
-                                            className="app-cover__glow"
-                                            style={{ background: work.appTheme.accent }}
-                                            aria-hidden="true"
-                                          />
-                                          <div className="app-cover__center">
-                                            <span className="app-cover__icon">
-                                              <AppCardIcon size={34} />
-                                            </span>
-                                            <span className="app-cover__kicker">
-                                              {work.appTheme.kicker}
-                                            </span>
-                                            <strong className="app-cover__name">
-                                              {work.title}
-                                            </strong>
-                                            <span className="app-cover__stack">
-                                              {work.appTheme.stackShort}
-                                            </span>
-                                          </div>
-                                        </div>
-                          </div>
-                        )}
-                                    ) : (
-                                    <img
-                                      src={work.image}
-                                      alt={work.title}
-                                      loading="lazy"
-                                      decoding="async"
-                                      style={{ objectPosition: work.imagePosition }}
-                                    />
+                                <span className="app-cover__kicker">
+                                  {work.appTheme.kicker}
+                                </span>
+                                <strong className="app-cover__name">
+                                  {work.title}
+                                </strong>
+                                <span className="app-cover__stack">
+                                  {work.appTheme.stackShort}
+                                </span>
+                              </div>
+                            </div>
+                          ) : (
+                            <img
+                              src={work.image}
+                              alt={work.title}
+                              loading="lazy"
+                              decoding="async"
+                              style={{ objectPosition: work.imagePosition }}
+                            />
                           )}
 
-                                    <span className="work-number-badge">{work.no}</span>
-                                    <span className="work-count-badge">
-                                      {work.slides.length}{" "}
-                                      {work.isCampaignCard ? "Brands" : "Photos"}
-                                    </span>
-                                    {work.isCampaignCard && (
-                                      <div className="campaign-cover-overlay">
-                                        <span className="campaign-cover-kicker">
-                                          <Sparkles size={13} />
-                                          {work.company}
-                                        </span>
-                                        <div className="campaign-cover-brands">
-                                          {work.brands.map((brand) => (
-                                            <span key={brand}>{brand}</span>
-                                          ))}
-                                        </div>
-                                      </div>
-                                    )}
+                          {work.isCampaignCard && (
+                            <div className="campaign-cover-overlay">
+                              <span className="campaign-cover-kicker">
+                                <Sparkles size={13} />
+                                {work.company}
+                              </span>
+                              <div className="campaign-cover-brands">
+                                {work.brands.map((brand) => (
+                                  <span key={brand}>{brand}</span>
+                                ))}
+                              </div>
+                            </div>
+                          )}
 
-                                    <div className="image-overlay" aria-hidden="true">
-                                      <span className="overlay-pill">
-                                        <ExternalLink size={16} />
-                                        Open Gallery
-                                        <span className="work-number-badge">{work.no}</span>
-                                        <span className="work-count-badge">
-                                          {work.slides.length}{" "}
-                                          {work.isCampaignCard
-                                            ? "Brands"
-                                            : work.isAppCard
-                                              ? "Slides"
-                                              : "Photos"}
-                                        </span>
+                          <span className="work-number-badge">{work.no}</span>
+                          <span className="work-count-badge">
+                            {work.slides.length}{" "}
+                            {work.isCampaignCard
+                              ? "Brands"
+                              : work.isAppCard
+                                ? "Slides"
+                                : "Photos"}
+                          </span>
 
-                                        <div className="image-overlay" aria-hidden="true">
-                                          <span className="overlay-pill">
-                                            <ExternalLink size={16} />
-                                            {work.isAppCard ? "View Overview" : "Open Gallery"}
-                                          </span>
-                                        </div>
-                                    </div>
-                                </div>
-
-                                <div className="work-info">
-                                  <small>{work.type}</small>
-                                  <h3>{work.title}</h3>
-                                  <p>{work.description}</p>
-                                  <div className="work-info">
-                                    <small>{work.type}</small>
-                                    <h3>{work.title}</h3>
-                                    <p>{work.description}</p>
-
-                                    <div className="work-footer">
-                                      <span className="work-tag">{work.category}</span>
-                                      <span className="work-open-link">
-                                        View details <ArrowUpRight size={15} />
-                                      </span>
-                                      <div className="work-footer">
-                                        <span className="work-tag">{work.category}</span>
-                                        <span className="work-open-link">
-                                          View details <ArrowUpRight size={15} />
-                                        </span>
-                                      </div>
-                                    </div>
-                                  </div>
-                                </motion.button>
-                  ))}
-                              </motion.button>
-                            );
-                          })}
-                      </AnimatePresence>
-                    </motion.div>
-            </div>
-              </section>
-
-              {/* 05 — VIDEO CONTENT */}
-              <section id="video" className="video-section">
-                <motion.div
-                  className="container video-grid"
-                  variants={staggerContainer}
-                  initial="hidden"
-                  whileInView="visible"
-                  viewport={VIEWPORT_ONCE}
-                >
-                  <motion.div
-                    className="video-text"
-                    variants={staggerContainer}
-                  >
-                    <motion.p className="eyebrow" variants={revealItemVariants}>
-                      05 — VIDEO CONTENT
-                    </motion.p>
-                    <motion.h2 variants={revealItemVariants}>
-                      Stories made <em>to be watched.</em>
-                    </motion.h2>
-                    <motion.p
-                      className="video-copy"
-                      variants={revealItemVariants}
-                    >
-                      Video pendek untuk media sosial, mulai dari konsep,
-                      pengambilan video, ritme storytelling, hingga proses editing
-                      dengan CapCut.
-                    </motion.p>
-                    <motion.div
-                      className="social-pills"
-                      variants={revealItemVariants}
-                    >
-                      <motion.a
-                        className="social-pill social-pill--primary"
-                        href={SITE.instagramReelUrl}
-                        target="_blank"
-                        rel="noreferrer"
-                        whileHover={{ y: -3, scale: 1.03 }}
-                        whileTap={{ scale: 0.97 }}
-                        transition={SPRING_SNAPPY}
-                      >
-                        <Instagram size={17} />
-                        Instagram Reel
-                        <ArrowUpRight size={15} />
-                      </motion.a>
-
-                      <motion.a
-                        className="social-pill social-pill--ghost"
-                        href={SITE.tiktokUrl}
-                        target="_blank"
-                        rel="noreferrer"
-                        whileHover={{ y: -3, scale: 1.03 }}
-                        whileTap={{ scale: 0.97 }}
-                        transition={SPRING_SNAPPY}
-                      >
-                        <Play size={16} />
-                        Watch on TikTok
-                        <ArrowUpRight size={15} />
-                      </motion.a>
-                    </motion.div>
-                  </motion.div>
-
-                  <motion.div
-                    className="video-card-wrap"
-                    variants={revealItemVariants}
-                  >
-                    <motion.article
-                      className="video-preview"
-                      whileHover={{ y: -6, scale: 1.015 }}
-                      transition={SPRING_SOFT}
-                    >
-                      <img
-                        src={SITE.videoPreviewImage}
-                        alt="Preview Creative Reel Naelan"
-                        className="video-preview__bg"
-                        loading="lazy"
-                        decoding="async"
-                      />
-                      <div
-                        className="video-preview__atmosphere"
-                        aria-hidden="true"
-                      />
-                      <div className="video-preview__corners" aria-hidden="true">
-                        <span />
-                        <span />
-                        <span />
-                        <span />
-                      </div>
-
-                      <div className="video-preview__top">
-                        <span className="video-badge-glass">
-                          <span className="rec-dot" aria-hidden="true" />
-                          Creative Reel · 00:30
-                        </span>
-                      </div>
-
-                      <motion.a
-                        href={SITE.tiktokUrl}
-                        target="_blank"
-                        rel="noreferrer"
-                        className="video-play-btn"
-                        aria-label="Putar Creative Reel di TikTok"
-                        whileHover={{ scale: 1.08 }}
-                        whileTap={{ scale: 0.94 }}
-                        transition={SPRING_SNAPPY}
-                      >
-                        <span className="play-ring" aria-hidden="true" />
-                        <span className="play-core">
-                          <Play fill="currentColor" size={26} />
-                        </span>
-                      </motion.a>
-
-                      <div className="video-preview__bottom">
-                        <div className="video-bottom-glass">
-                          <div className="video-bottom-copy">
-                            <strong>Short-form Reel</strong>
-                            <span>Concept · Shoot · Edit</span>
-                          </div>
-                          <div className="video-bottom-links">
-                            <a
-                              href={SITE.instagramReelUrl}
-                              target="_blank"
-                              rel="noreferrer"
-                              aria-label="Buka Instagram Reel"
-                            >
-                              <Instagram size={16} />
-                            </a>
-                            <a
-                              href={SITE.tiktokUrl}
-                              target="_blank"
-                              rel="noreferrer"
-                              aria-label="Buka TikTok"
-                            >
+                          <div className="image-overlay" aria-hidden="true">
+                            <span className="overlay-pill">
                               <ExternalLink size={16} />
-                            </a>
+                              {work.isAppCard ? "View Overview" : "Open Gallery"}
+                            </span>
                           </div>
                         </div>
-                      </div>
-                    </motion.article>
-                  </motion.div>
-                </motion.div>
-              </section>
 
-              {/* 06 — CONTACT */}
-              <section id="contact" className="contact section">
-                <div className="container">
-                  <motion.div
-                    className="contact-grid"
-                    variants={staggerContainer}
-                    initial="hidden"
-                    whileInView="visible"
-                    viewport={VIEWPORT_ONCE}
+                        <div className="work-info">
+                          <small>{work.type}</small>
+                          <h3>{work.title}</h3>
+                          <p>{work.description}</p>
+
+                          <div className="work-footer">
+                            <span className="work-tag">{work.category}</span>
+                            <span className="work-open-link">
+                              View details <ArrowUpRight size={15} />
+                            </span>
+                          </div>
+                        </div>
+                      </motion.button>
+                    );
+                  })}
+                </AnimatePresence>
+              </motion.div>
+            </div>
+          </section>
+
+          {/* 05 — VIDEO CONTENT */}
+          <section id="video" className="video-section">
+            <motion.div
+              className="container video-grid"
+              variants={staggerContainer}
+              initial="hidden"
+              whileInView="visible"
+              viewport={VIEWPORT_ONCE}
+            >
+              <motion.div className="video-text" variants={staggerContainer}>
+                <motion.p className="eyebrow" variants={revealItemVariants}>
+                  05 — VIDEO CONTENT
+                </motion.p>
+                <motion.h2 variants={revealItemVariants}>
+                  Stories made <em>to be watched.</em>
+                </motion.h2>
+                <motion.p className="video-copy" variants={revealItemVariants}>
+                  Video pendek untuk media sosial, mulai dari konsep,
+                  pengambilan video, ritme storytelling, hingga proses editing
+                  dengan CapCut.
+                </motion.p>
+                <motion.div
+                  className="social-pills"
+                  variants={revealItemVariants}
+                >
+                  <motion.a
+                    className="social-pill social-pill--primary"
+                    href={SITE.instagramReelUrl}
+                    target="_blank"
+                    rel="noreferrer"
+                    whileHover={{ y: -3, scale: 1.03 }}
+                    whileTap={{ scale: 0.97 }}
+                    transition={SPRING_SNAPPY}
                   >
-                    <motion.div
-                      className="contact-intro"
-                      variants={revealItemVariants}
-                    >
-                      <p className="eyebrow">06 — CONTACT</p>
-                      <h2>
-                        Have an idea? <em>Let&apos;s create it.</em>
-                      </h2>
-                      <p className="contact-lead">
-                        Terbuka untuk kolaborasi fotografi, pembuatan konten sosial
-                        media, campaign brand, maupun project kreatif lainnya.
-                      </p>
+                    <Instagram size={17} />
+                    Instagram Reel
+                    <ArrowUpRight size={15} />
+                  </motion.a>
 
-                      <div className="email-action-row">
-                        <a className="email-link" href={`mailto:${SITE.email}`}>
-                          {SITE.email}
-                        </a>
-                        <motion.button
-                          type="button"
-                          className={`copy-email-btn ${copied ? "is-copied" : ""}`}
-                          onClick={handleCopyEmail}
-                          aria-label="Salin alamat email"
-                          whileHover={{ y: -2, scale: 1.03 }}
-                          whileTap={{ scale: 0.96 }}
-                          transition={SPRING_SNAPPY}
-                        >
-                          {copied ? <Check size={16} /> : <Copy size={16} />}
-                          <span>{copied ? "Copied!" : "Copy Email"}</span>
-                        </motion.button>
+                  <motion.a
+                    className="social-pill social-pill--ghost"
+                    href={SITE.tiktokUrl}
+                    target="_blank"
+                    rel="noreferrer"
+                    whileHover={{ y: -3, scale: 1.03 }}
+                    whileTap={{ scale: 0.97 }}
+                    transition={SPRING_SNAPPY}
+                  >
+                    <Play size={16} />
+                    Watch on TikTok
+                    <ArrowUpRight size={15} />
+                  </motion.a>
+                </motion.div>
+              </motion.div>
+
+              <motion.div
+                className="video-card-wrap"
+                variants={revealItemVariants}
+              >
+                <motion.article
+                  className="video-preview"
+                  whileHover={{ y: -6, scale: 1.015 }}
+                  transition={SPRING_SOFT}
+                >
+                  <img
+                    src={SITE.videoPreviewImage}
+                    alt="Preview Creative Reel Naelan"
+                    className="video-preview__bg"
+                    loading="lazy"
+                    decoding="async"
+                  />
+                  <div
+                    className="video-preview__atmosphere"
+                    aria-hidden="true"
+                  />
+                  <div className="video-preview__corners" aria-hidden="true">
+                    <span />
+                    <span />
+                    <span />
+                    <span />
+                  </div>
+
+                  <div className="video-preview__top">
+                    <span className="video-badge-glass">
+                      <span className="rec-dot" aria-hidden="true" />
+                      Creative Reel · 00:30
+                    </span>
+                  </div>
+
+                  <motion.a
+                    href={SITE.tiktokUrl}
+                    target="_blank"
+                    rel="noreferrer"
+                    className="video-play-btn"
+                    aria-label="Putar Creative Reel di TikTok"
+                    whileHover={{ scale: 1.08 }}
+                    whileTap={{ scale: 0.94 }}
+                    transition={SPRING_SNAPPY}
+                  >
+                    <span className="play-ring" aria-hidden="true" />
+                    <span className="play-core">
+                      <Play fill="currentColor" size={26} />
+                    </span>
+                  </motion.a>
+
+                  <div className="video-preview__bottom">
+                    <div className="video-bottom-glass">
+                      <div className="video-bottom-copy">
+                        <strong>Short-form Reel</strong>
+                        <span>Concept · Shoot · Edit</span>
                       </div>
-
-                      <div className="contact-socials">
-                        <motion.a
-                          className="contact-social-pill"
-                          href={SITE.instagramUrl}
+                      <div className="video-bottom-links">
+                        <a
+                          href={SITE.instagramReelUrl}
                           target="_blank"
                           rel="noreferrer"
-                          whileHover={{ y: -2, scale: 1.02 }}
-                          whileTap={{ scale: 0.97 }}
-                          transition={SPRING_SNAPPY}
+                          aria-label="Buka Instagram Reel"
                         >
-                          <Instagram size={17} />
-                          <span>{SITE.instagramHandle}</span>
-                          <ArrowUpRight size={15} />
-                        </motion.a>
-                        <motion.a
-                          className="contact-social-pill"
-                          href={`mailto:${SITE.email}`}
-                          whileHover={{ y: -2, scale: 1.02 }}
-                          whileTap={{ scale: 0.97 }}
-                          transition={SPRING_SNAPPY}
+                          <Instagram size={16} />
+                        </a>
+                        <a
+                          href={SITE.tiktokUrl}
+                          target="_blank"
+                          rel="noreferrer"
+                          aria-label="Buka TikTok"
                         >
-                          <Mail size={17} />
-                          <span>Email Me</span>
-                          <ArrowUpRight size={15} />
-                        </motion.a>
+                          <ExternalLink size={16} />
+                        </a>
                       </div>
-                    </motion.div>
+                    </div>
+                  </div>
+                </motion.article>
+              </motion.div>
+            </motion.div>
+          </section>
 
-                    <motion.form
-                      className="brief-card"
-                      onSubmit={handleBriefSubmit}
-                      variants={revealItemVariants}
-                    >
-                      <div className="brief-card__head">
-                        <span className="eyebrow">QUICK BRIEF</span>
-                        <h3>Send a collaboration draft</h3>
-                      </div>
-
-                      <div className="brief-row">
-                        <label className="brief-field">
-                          <span>Nama</span>
-                          <input
-                            type="text"
-                            name="name"
-                            value={brief.name}
-                            onChange={handleBriefChange}
-                            placeholder="Nama kamu"
-                            required
-                          />
-                        </label>
-                        <label className="brief-field">
-                          <span>Brand / Organisasi</span>
-                          <input
-                            type="text"
-                            name="brand"
-                            value={brief.brand}
-                            onChange={handleBriefChange}
-                            placeholder="Opsional"
-                          />
-                        </label>
-                      </div>
-
-                      <label className="brief-field">
-                        <span>Jenis Project</span>
-                        <select
-                          name="projectType"
-                          value={brief.projectType}
-                          onChange={handleBriefChange}
-                        >
-                          {PROJECT_TYPES.map((type) => (
-                            <option key={type} value={type}>
-                              {type}
-                            </option>
-                          ))}
-                        </select>
-                      </label>
-
-                      <label className="brief-field">
-                        <span>Ceritakan singkat kebutuhanmu</span>
-                        <textarea
-                          name="message"
-                          rows="4"
-                          value={brief.message}
-                          onChange={handleBriefChange}
-                          placeholder="Contoh: Butuh foto wisuda / produksi 4 konten Reels bulan depan…"
-                          required
-                        />
-                      </label>
-
-                      <motion.button
-                        type="submit"
-                        className="brief-submit-btn"
-                        whileHover={{ y: -2, scale: 1.015 }}
-                        whileTap={{ scale: 0.97 }}
-                        transition={SPRING_SNAPPY}
-                      >
-                        <Send size={16} />
-                        <span>Open Email Draft</span>
-                      </motion.button>
-                    </motion.form>
-                  </motion.div>
-                </div>
-              </section>
-            </main>
-
-            <footer className="site-footer">
-              <div className="container footer-inner">
-                <p>© 2026 {SITE.fullName}</p>
-                <div className="footer-links">
-                  <a href="#about">About</a>
-                  <a href="#experience">Experience</a>
-                  <a href="#works">Works</a>
-                  <a href="#contact">Contact</a>
-                </div>
-                <motion.a
-                  href="#home"
-                  className="back-to-top"
-                  aria-label="Kembali ke atas"
-                  whileHover={{ y: -2 }}
-                  whileTap={{ scale: 0.95 }}
-                >
-                  <span>Top</span>
-                  <ArrowUp size={15} />
-                </motion.a>
-              </div>
-            </footer>
-
-            <LightboxModal
-              work={selectedWork}
-              onClose={() => setSelectedWork(null)}
-            />
-
-            {/* Toast Feedback */}
-            <AnimatePresence>
-              {toastMessage && (
+          {/* 06 — CONTACT */}
+          <section id="contact" className="contact section">
+            <div className="container">
+              <motion.div
+                className="contact-grid"
+                variants={staggerContainer}
+                initial="hidden"
+                whileInView="visible"
+                viewport={VIEWPORT_ONCE}
+              >
                 <motion.div
-                  className="toast"
-                  role="status"
-                  aria-live="polite"
-                  initial={{ opacity: 0, y: 20, x: "-50%", scale: 0.94 }}
-                  animate={{ opacity: 1, y: 0, x: "-50%", scale: 1 }}
-                  exit={{ opacity: 0, y: 14, x: "-50%", scale: 0.95 }}
-                  transition={SPRING_SNAPPY}
+                  className="contact-intro"
+                  variants={revealItemVariants}
                 >
-                  <Check size={15} />
-                  <span>{toastMessage}</span>
+                  <p className="eyebrow">06 — CONTACT</p>
+                  <h2>
+                    Have an idea? <em>Let&apos;s create it.</em>
+                  </h2>
+                  <p className="contact-lead">
+                    Terbuka untuk kolaborasi fotografi, pembuatan konten sosial
+                    media, campaign brand, maupun project kreatif lainnya.
+                  </p>
+
+                  <div className="email-action-row">
+                    <a className="email-link" href={`mailto:${SITE.email}`}>
+                      {SITE.email}
+                    </a>
+                    <motion.button
+                      type="button"
+                      className={`copy-email-btn ${copied ? "is-copied" : ""}`}
+                      onClick={handleCopyEmail}
+                      aria-label="Salin alamat email"
+                      whileHover={{ y: -2, scale: 1.03 }}
+                      whileTap={{ scale: 0.96 }}
+                      transition={SPRING_SNAPPY}
+                    >
+                      {copied ? <Check size={16} /> : <Copy size={16} />}
+                      <span>{copied ? "Copied!" : "Copy Email"}</span>
+                    </motion.button>
+                  </div>
+
+                  <div className="contact-socials">
+                    <motion.a
+                      className="contact-social-pill"
+                      href={SITE.instagramUrl}
+                      target="_blank"
+                      rel="noreferrer"
+                      whileHover={{ y: -2, scale: 1.02 }}
+                      whileTap={{ scale: 0.97 }}
+                      transition={SPRING_SNAPPY}
+                    >
+                      <Instagram size={17} />
+                      <span>{SITE.instagramHandle}</span>
+                      <ArrowUpRight size={15} />
+                    </motion.a>
+                    <motion.a
+                      className="contact-social-pill"
+                      href={`mailto:${SITE.email}`}
+                      whileHover={{ y: -2, scale: 1.02 }}
+                      whileTap={{ scale: 0.97 }}
+                      transition={SPRING_SNAPPY}
+                    >
+                      <Mail size={17} />
+                      <span>Email Me</span>
+                      <ArrowUpRight size={15} />
+                    </motion.a>
+                  </div>
                 </motion.div>
-              )}
-            </AnimatePresence>
+
+                <motion.form
+                  className="brief-card"
+                  onSubmit={handleBriefSubmit}
+                  variants={revealItemVariants}
+                >
+                  <div className="brief-card__head">
+                    <span className="eyebrow">QUICK BRIEF</span>
+                    <h3>Send a collaboration draft</h3>
+                  </div>
+
+                  <div className="brief-row">
+                    <label className="brief-field">
+                      <span>Nama</span>
+                      <input
+                        type="text"
+                        name="name"
+                        value={brief.name}
+                        onChange={handleBriefChange}
+                        placeholder="Nama kamu"
+                        required
+                      />
+                    </label>
+                    <label className="brief-field">
+                      <span>Brand / Organisasi</span>
+                      <input
+                        type="text"
+                        name="brand"
+                        value={brief.brand}
+                        onChange={handleBriefChange}
+                        placeholder="Opsional"
+                      />
+                    </label>
+                  </div>
+
+                  <label className="brief-field">
+                    <span>Jenis Project</span>
+                    <select
+                      name="projectType"
+                      value={brief.projectType}
+                      onChange={handleBriefChange}
+                    >
+                      {PROJECT_TYPES.map((type) => (
+                        <option key={type} value={type}>
+                          {type}
+                        </option>
+                      ))}
+                    </select>
+                  </label>
+
+                  <label className="brief-field">
+                    <span>Ceritakan singkat kebutuhanmu</span>
+                    <textarea
+                      name="message"
+                      rows="4"
+                      value={brief.message}
+                      onChange={handleBriefChange}
+                      placeholder="Contoh: Butuh foto wisuda / produksi 4 konten Reels bulan depan…"
+                      required
+                    />
+                  </label>
+
+                  <motion.button
+                    type="submit"
+                    className="brief-submit-btn"
+                    whileHover={{ y: -2, scale: 1.015 }}
+                    whileTap={{ scale: 0.97 }}
+                    transition={SPRING_SNAPPY}
+                  >
+                    <Send size={16} />
+                    <span>Open Email Draft</span>
+                  </motion.button>
+                </motion.form>
+              </motion.div>
+            </div>
+          </section>
+        </main>
+
+        <footer className="site-footer">
+          <div className="container footer-inner">
+            <p>© 2026 {SITE.fullName}</p>
+            <div className="footer-links">
+              <a href="#about">About</a>
+              <a href="#experience">Experience</a>
+              <a href="#works">Works</a>
+              <a href="#contact">Contact</a>
+            </div>
+            <motion.a
+              href="#home"
+              className="back-to-top"
+              aria-label="Kembali ke atas"
+              whileHover={{ y: -2 }}
+              whileTap={{ scale: 0.95 }}
+            >
+              <span>Top</span>
+              <ArrowUp size={15} />
+            </motion.a>
           </div>
-        </MotionConfig>
-        );
+        </footer>
+
+        <LightboxModal
+          work={selectedWork}
+          onClose={() => setSelectedWork(null)}
+        />
+
+        {/* Toast Feedback */}
+        <AnimatePresence>
+          {toastMessage && (
+            <motion.div
+              className="toast"
+              role="status"
+              aria-live="polite"
+              initial={{ opacity: 0, y: 20, x: "-50%", scale: 0.94 }}
+              animate={{ opacity: 1, y: 0, x: "-50%", scale: 1 }}
+              exit={{ opacity: 0, y: 14, x: "-50%", scale: 0.95 }}
+              transition={SPRING_SNAPPY}
+            >
+              <Check size={15} />
+              <span>{toastMessage}</span>
+            </motion.div>
+          )}
+        </AnimatePresence>
+      </div>
+    </MotionConfig>
+  );
 }
 
-        export default App;
+export default App;
